@@ -1,5 +1,6 @@
 INSTALL = install
-CFLAGS = -Wall -g
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Wconversion -g
+PYTHON ?= python3
 LFLAGS =
 OBJS = bin2asm.o
 
@@ -16,12 +17,15 @@ bin2asm: $(OBJS)
 	$(CC) $(LFLAGS) $(OBJS) -o bin2asm
 
 %.o: %.c
-	$(CC) -Wall -g -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
+
+test: bin2asm
+	$(PYTHON) tests/test_bin2asm.py
 
 install: bin2asm
 	$(INSTALL) -m 0755 bin2asm $(bindir)
 
-.PHONY: clean
+.PHONY: test clean
 
 clean:
 	rm -f *.o bin2asm bin2asm.exe
